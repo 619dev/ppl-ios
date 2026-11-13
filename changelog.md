@@ -4,6 +4,19 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 3.1.5 (iOS build 59) — 2026-11-13
+
+- 更新紧凑、标准和大屏手机的宽度断点。短屏和横屏登录页可滚动，触控发送按钮至少为 44 点，支持系统的减少动态效果、降低透明度和提高对比度设置。
+- 支持从联系人资料页添加和移除好友，并在 WebSocket 重连或收到关系变更事件时刷新好友列表。配套 3.1.5 服务端启动时修复历史单向好友关系，并沿用现有自动删除设置。
+- 新群消息强制使用签名 Sender Key 加密，成员变化时轮换密钥。分发与验签依赖服务器公布的成员公钥，群成员无需先完成私聊身份验证。文本外观密码仍可解锁受其保护的历史群消息，并可用于新私聊消息。
+
+- Updated compact, standard, and large phone breakpoints. The sign-in screen scrolls in short and landscape windows, the touch send button has a 44-point minimum, and the app respects reduced motion, reduced transparency, and increased contrast.
+- Add or remove friends from their profiles. The friend list refreshes on WebSocket reconnection and friendship change events. The companion 3.1.5 server repairs historical one-sided friendships on startup and carries over the existing auto-delete setting.
+- New group messages require signed Sender Key encryption, with rotation on membership changes. Key distribution and signature checks use server-published member keys without requiring prior private identity verification. The text appearance password still unlocks older group messages protected by it and remains available for new private messages.
+
+- Bumped the app, Share Extension, Profile footer, network user agent, and package metadata to 3.1.5.
+- App、分享扩展、个人信息页底部、网络请求标识与软件包元数据统一更新为 3.1.5。
+
 ## 3.1.2 (iOS build 58) — 2026-10-20
 
 - Fixed a blank screen after login: wait for local crypto hydration on the requested route instead of bouncing between login and chats and triggering WebKit’s history replacement limit. Added session-gate regression coverage.

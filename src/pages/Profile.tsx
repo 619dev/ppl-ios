@@ -16,7 +16,7 @@ import { deleteBarkEndpoint, getBarkStatus, normalizeBarkEndpoint, saveBarkEndpo
 import { getPlatform } from '../utils/platform'
 
 type SubView = null | 'password' | 'avatar' | '2fa' | 'sessions' | 'language' | 'fingerprint' | 'myqr' | 'message-privacy' | 'bark'
-const APP_VERSION = '3.1.2'
+const APP_VERSION = '3.1.5'
 
 export default function Profile() {
   const { t } = useI18n()

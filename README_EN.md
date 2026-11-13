@@ -1,22 +1,16 @@
 # PaperPhoneLite for iOS
 
-The iOS client for PaperPhoneLite. It is built with React, TypeScript, Vite, and Capacitor. The shared frontend tracks the `client/` directory of [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite), with platform adaptations informed by the matching Android client. The current release is PaperPhoneLite iOS 3.1.2.
+The iOS client for PaperPhoneLite. It is built with React, TypeScript, Vite, and Capacitor. The shared frontend tracks the `client/` directory of [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite), with platform adaptations informed by the matching Android client. The current release is PaperPhoneLite iOS 3.1.5.
 
 [中文](README.md) · [Changelog](changelog.md) · [AGPL-3.0 License](LICENSE)
 
-Current iOS release: `3.1.2 (58)`; bundle ID: `com.fm619tech.paperphonelite`.
+Current iOS release: `3.1.5 (59)`; bundle ID: `com.fm619tech.paperphonelite`.
 
-## 3.1.2 release highlights
+## 3.1.5 release highlights
 
-- Fixed the post-login blank screen by waiting for local crypto restoration without a login/chats redirect loop.
-- Ported iPhone 17 / Duo adaptations from Plus iOS commit `1a78a3d`: shared safe areas, keyboard avoidance, landscape support, and scene lifecycle.
-- Added a conversation sidebar based on available content bounds, with two-column login and scrolling in short windows.
-- Removed the unused proxy settings entry and subpage from Profile.
-- Synchronized upstream `9bf6aaf` (3.1.0), adding signed private messages, contact identity verification, and identity-change notices.
-- Added signed groups, trusted-member checks, sender-key rotation, and offline history recovery across key epochs.
-- Improved paginated message sync, cache-before-cursor persistence, and account isolation.
-- Added security text in eight languages and the upstream security regression tests.
-- Preserved iOS Tor, Keychain, Bark, local notifications, Share Extension, and iPad adaptations; updated to 3.1.2 (58).
+- Updated compact, standard, and large phone breakpoints. The sign-in screen scrolls in short and landscape windows, the touch send button has a 44-point minimum, and the app respects reduced motion, reduced transparency, and increased contrast.
+- Add or remove friends from their profiles. The friend list refreshes on WebSocket reconnection and friendship change events. The companion 3.1.5 server repairs historical one-sided friendships on startup and carries over the existing auto-delete setting.
+- New group messages require signed Sender Key encryption, with rotation on membership changes. Key distribution and signature checks use server-published member keys without requiring prior private identity verification. The text appearance password still unlocks older group messages protected by it and remains available for new private messages.
 
 ## Privacy and network model
 
@@ -33,7 +27,7 @@ The project also integrates no FCM, Firebase, OneSignal, or Web Push. Android ma
 - Authenticated attachment downloads through the configured PaperPhoneLite server, with the iOS share sheet for saving or forwarding files
 - X25519 key agreement, XSalsa20-Poly1305 message encryption, and Ed25519 message signatures
 - Signed group Sender Keys, member identity checks, and key rotation
-- Optional extra message password with eight ciphertext text appearances
+- Optional extra private-message password with eight ciphertext text appearances
 - Message synchronization, offline cache, expiration, and cache clearing
 - QR features, TOTP two-factor authentication, recovery codes, and device sessions
 - Multiple servers and proxies with Tor-only onion-address validation
@@ -66,7 +60,7 @@ Both participants enable and unlock the same text-appearance password agreed off
 
 Signed private messages in 3.1.0 use X25519, XSalsa20-Poly1305, and Ed25519. The code retains ML-KEM protocol support, but the current sending path does not enable ML-KEM and does not establish post-quantum protection for current messages. Group key distributions and new messages bind member identities, the group, and the key epoch. Unsigned historical messages are not verified messages.
 
-Use servers and peers supporting the 3.1.0 signature protocol and group key-epoch APIs. Older clients may not process new signed messages; coordinate server and peer upgrades. The upstream baseline is `9bf6aaf` (2026-10-17).
+Upgrade the server and clients together to PaperPhoneLite 3.1.5. Older clients may be incompatible with the updated group flow. The group signature badge indicates a signature valid against the key published by the server. The upstream client baseline is `2823996`, and friendship migration runs on the server.
 
 ## Technology
 

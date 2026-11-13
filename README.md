@@ -1,22 +1,16 @@
 # PaperPhoneLite iOS 客户端
 
-PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.1.2。
+PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.1.5。
 
 [English](README_EN.md) · [更新日志](changelog.md) · [AGPL-3.0 许可证](LICENSE)
 
-当前 iOS 版本：`3.1.2 (58)`；Bundle ID：`com.fm619tech.paperphonelite`。
+当前 iOS 版本：`3.1.5 (59)`；Bundle ID：`com.fm619tech.paperphonelite`。
 
-## 3.1.2 更新摘要
+## 3.1.5 更新摘要
 
-- 修复登录后的白屏：恢复本地加密状态期间显示加载页，避免登录与聊天路由循环跳转。
-- 吸收 Plus iOS 提交 `1a78a3d` 的 iPhone 17 / Duo 适配：统一安全区、键盘避让、横屏与场景生命周期。
-- 按内容区域大小切换会话侧栏和单栏布局；登录页支持宽屏双栏及短窗口滚动。
-- 移除个人信息页已无用途的代理设置入口及子页面。
-- 同步上游 `9bf6aaf`（3.1.0），加入私聊消息签名、联系人身份验证与身份变化提示。
-- 加入群组签名、可信成员校验、发送密钥轮换及多密钥时期的离线历史恢复。
-- 完善消息分页同步、缓存落盘后推进游标及跨账号任务隔离。
-- 补充八种语言的安全提示和上游安全回归测试。
-- 保留 iOS Tor、Keychain、Bark、本地通知、分享扩展与 iPad 适配；版本更新为 3.1.2（58）。
+- 更新紧凑、标准和大屏手机的宽度断点。短屏和横屏登录页可滚动，触控发送按钮至少为 44 点，支持系统的减少动态效果、降低透明度和提高对比度设置。
+- 支持从联系人资料页添加和移除好友，并在 WebSocket 重连或收到关系变更事件时刷新好友列表。配套 3.1.5 服务端启动时修复历史单向好友关系，并沿用现有自动删除设置。
+- 新群消息强制使用签名 Sender Key 加密，成员变化时轮换密钥。分发与验签依赖服务器公布的成员公钥，群成员无需先完成私聊身份验证。文本外观密码仍可解锁受其保护的历史群消息，并可用于新私聊消息。
 
 ## 隐私与网络模型
 
@@ -33,7 +27,7 @@ PaperPhoneLite 的生产服务运行在 Tor v3 onion service 上。服务器的�
 - 通过当前 PaperPhoneLite 服务器鉴权下载附件，并在 iOS 系统分享面板中保存或转发文件
 - X25519 密钥协商、XSalsa20-Poly1305 消息加密与 Ed25519 消息签名
 - 签名群聊 Sender Key、成员身份校验与密钥轮换
-- 可选的额外消息密码与八种密文文本外观
+- 可选的额外私聊消息密码与八种密文文本外观
 - 消息同步、离线缓存、自动删除和缓存清理
 - 二维码、TOTP 两步验证、恢复码和设备会话管理
 - 多服务器与代理配置、Tor-only onion 地址校验
@@ -66,7 +60,7 @@ PaperPhoneLite 的生产服务运行在 Tor v3 onion service 上。服务器的�
 
 3.1.0 的签名私聊使用 X25519、XSalsa20-Poly1305 与 Ed25519。代码保留 ML-KEM 协议支持，但当前发送路径未启用 ML-KEM，不能据此宣称当前消息具备后量子保护。群组密钥分发和新消息绑定成员身份、群组及密钥时期；历史无签名消息不等同于已验证消息。
 
-请配套使用支持 3.1.0 签名协议与群组密钥时期接口的服务器和客户端。旧版客户端可能无法处理新的签名消息；升级前应协调服务器和通信双方。上游基线为 `9bf6aaf`（2026-10-17）。
+请配套升级至 PaperPhoneLite 3.1.5 服务端与客户端。旧版群聊客户端可能无法处理新版群聊流程。群消息上的签名标记表示签名与服务器公布的公钥匹配。客户端上游基线为 `2823996`，好友关系迁移由服务端执行。
 
 ## 技术栈
 
