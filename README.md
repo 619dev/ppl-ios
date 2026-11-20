@@ -1,15 +1,19 @@
 # PaperPhoneLite iOS 客户端
 
-PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.1.5。
+PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.1.7。
 
 [English](README_EN.md) · [更新日志](changelog.md) · [AGPL-3.0 许可证](LICENSE)
 
-当前 iOS 版本：`3.1.5 (59)`；Bundle ID：`com.fm619tech.paperphonelite`。
+当前 iOS 版本：`3.1.7 (60)`；Bundle ID：`com.fm619tech.paperphonelite`。
 
-## 3.1.5 更新摘要
+## 3.1.7 更新摘要
+
+- 在「个人信息 → 账号删除」中选择连续未登录 3、6、12、24 或 36 个月后自动删除。默认 12 个月，每次成功登录后服务端重新计时。立即删除需验证账号密码。
+- 已开启双重验证的账号可在登录页通过「忘记密码」使用认证器当前验证码重置密码。重置后旧设备会话失效。
+- 头像与附件按账号缓存，离线时可读取已有缓存，重连后会重新验证。
 
 - 更新紧凑、标准和大屏手机的宽度断点。短屏和横屏登录页可滚动，触控发送按钮至少为 44 点，支持系统的减少动态效果、降低透明度和提高对比度设置。
-- 支持从联系人资料页添加和移除好友，并在 WebSocket 重连或收到关系变更事件时刷新好友列表。配套 3.1.5 服务端启动时修复历史单向好友关系，并沿用现有自动删除设置。
+- 支持从联系人资料页添加和移除好友，并在 WebSocket 重连或收到关系变更事件时刷新好友列表。配套服务端启动时修复历史单向好友关系，并沿用现有自动删除设置。
 - 新群消息强制使用签名 Sender Key 加密，成员变化时轮换密钥。分发与验签依赖服务器公布的成员公钥，群成员无需先完成私聊身份验证。文本外观密码仍可解锁受其保护的历史群消息，并可用于新私聊消息。
 
 ## 隐私与网络模型
@@ -60,7 +64,7 @@ PaperPhoneLite 的生产服务运行在 Tor v3 onion service 上。服务器的�
 
 3.1.0 的签名私聊使用 X25519、XSalsa20-Poly1305 与 Ed25519。代码保留 ML-KEM 协议支持，但当前发送路径未启用 ML-KEM，不能据此宣称当前消息具备后量子保护。群组密钥分发和新消息绑定成员身份、群组及密钥时期；历史无签名消息不等同于已验证消息。
 
-请配套升级至 PaperPhoneLite 3.1.5 服务端与客户端。旧版群聊客户端可能无法处理新版群聊流程。群消息上的签名标记表示签名与服务器公布的公钥匹配。客户端上游基线为 `2823996`，好友关系迁移由服务端执行。
+请配套升级至 PaperPhoneLite 3.1.7 服务端与客户端。旧版群聊客户端可能无法处理新版群聊流程。群消息上的签名标记表示签名与服务器公布的公钥匹配。客户端上游基线为 `cb0fe15`，好友关系迁移由服务端执行。
 
 ## 技术栈
 
@@ -106,7 +110,7 @@ npm run build
 npx cap sync ios
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
   -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
-  -derivedDataPath /tmp/ppl-ios-derived CODE_SIGNING_ALLOWED=NO build
+  -derivedDataPath /tmp/ppl-ios-317-derived CODE_SIGNING_ALLOWED=YES build
 ```
 
 测试范围与限制见 [测试说明](tests/README.md) 与 [设备适配验收记录](tests/ios-device-compatibility.md)。本次适配已通过前端构建、安全回归、92 个安全文本键的八语言检查，以及 Xcode 27.1 无签名模拟器构建；Duo 外屏登录页已启动并截图检查。内屏、折叠切换、软件键盘与已登录双栏流程仍待验收。无签名产物不能直接用于发行，真机与服务器联调尚未完成。

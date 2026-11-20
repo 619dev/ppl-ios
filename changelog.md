@@ -4,6 +4,13 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 3.1.7 (iOS build 60) — 2026-11-20
+
+- 同步 PaperPhoneLite 公共前端 `cb0fe15`，加入按账号隔离的媒体缓存、未登录自动删除设置及双重验证密码重置。
+- 保留 Lite 的 Tor 连接、Keychain、Bark 和分享扩展。个人信息页、App、扩展、网络标识及软件包版本统一为 3.1.7。
+- Synced the shared frontend at `cb0fe15` for account-scoped media caching, inactivity-based deletion settings, and authenticator-based password recovery.
+- Kept Lite’s Tor transport, Keychain, Bark and Share Extension. Updated the Profile footer, app, extension, network identifier and package to 3.1.7.
+
 ## 3.1.5 (iOS build 59) — 2026-11-13
 
 - 更新紧凑、标准和大屏手机的宽度断点。短屏和横屏登录页可滚动，触控发送按钮至少为 44 点，支持系统的减少动态效果、降低透明度和提高对比度设置。

@@ -1,15 +1,19 @@
 # PaperPhoneLite for iOS
 
-The iOS client for PaperPhoneLite. It is built with React, TypeScript, Vite, and Capacitor. The shared frontend tracks the `client/` directory of [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite), with platform adaptations informed by the matching Android client. The current release is PaperPhoneLite iOS 3.1.5.
+The iOS client for PaperPhoneLite. It is built with React, TypeScript, Vite, and Capacitor. The shared frontend tracks the `client/` directory of [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite), with platform adaptations informed by the matching Android client. The current release is PaperPhoneLite iOS 3.1.7.
 
 [中文](README.md) · [Changelog](changelog.md) · [AGPL-3.0 License](LICENSE)
 
-Current iOS release: `3.1.5 (59)`; bundle ID: `com.fm619tech.paperphonelite`.
+Current iOS release: `3.1.7 (60)`; bundle ID: `com.fm619tech.paperphonelite`.
 
-## 3.1.5 release highlights
+## 3.1.7 release highlights
+
+- Profile → Account Deletion offers inactivity periods of 3, 6, 12, 24 or 36 months. The default is 12 months, and successful sign-in restarts the server countdown. Immediate deletion requires the account password.
+- Forgot Password uses a current authenticator code for accounts with 2FA enabled. After reset, existing device sessions are revoked.
+- Avatars and attachments use an account-scoped media cache. Cached files can be used offline and revalidate after reconnect.
 
 - Updated compact, standard, and large phone breakpoints. The sign-in screen scrolls in short and landscape windows, the touch send button has a 44-point minimum, and the app respects reduced motion, reduced transparency, and increased contrast.
-- Add or remove friends from their profiles. The friend list refreshes on WebSocket reconnection and friendship change events. The companion 3.1.5 server repairs historical one-sided friendships on startup and carries over the existing auto-delete setting.
+- Add or remove friends from their profiles. The friend list refreshes on WebSocket reconnection and friendship change events. The companion server repairs historical one-sided friendships on startup and carries over the existing auto-delete setting.
 - New group messages require signed Sender Key encryption, with rotation on membership changes. Key distribution and signature checks use server-published member keys without requiring prior private identity verification. The text appearance password still unlocks older group messages protected by it and remains available for new private messages.
 
 ## Privacy and network model
@@ -60,7 +64,7 @@ Both participants enable and unlock the same text-appearance password agreed off
 
 Signed private messages in 3.1.0 use X25519, XSalsa20-Poly1305, and Ed25519. The code retains ML-KEM protocol support, but the current sending path does not enable ML-KEM and does not establish post-quantum protection for current messages. Group key distributions and new messages bind member identities, the group, and the key epoch. Unsigned historical messages are not verified messages.
 
-Upgrade the server and clients together to PaperPhoneLite 3.1.5. Older clients may be incompatible with the updated group flow. The group signature badge indicates a signature valid against the key published by the server. The upstream client baseline is `2823996`, and friendship migration runs on the server.
+Upgrade the server and clients together to PaperPhoneLite 3.1.7. Older clients may be incompatible with the updated group flow. The group signature badge indicates a signature valid against the key published by the server. The upstream client baseline is `cb0fe15`, and friendship migration runs on the server.
 
 ## Technology
 
@@ -106,7 +110,7 @@ npm run build
 npx cap sync ios
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
   -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
-  -derivedDataPath /tmp/ppl-ios-derived CODE_SIGNING_ALLOWED=NO build
+  -derivedDataPath /tmp/ppl-ios-317-derived CODE_SIGNING_ALLOWED=YES build
 ```
 
 See [test coverage and limitations](tests/README.md) and [device adaptation checks](tests/ios-device-compatibility.md). The adaptation passed the frontend build, security regressions, 92 security text keys across eight languages, and an unsigned Xcode 27.1 simulator build. The Duo outer-display login launched and was inspected in a screenshot. Inner displays, folding, software-keyboard interactions, and signed-in split views still require acceptance testing. Unsigned output is not a distribution build; physical-device and live-server interoperability remain untested.

@@ -6,19 +6,28 @@ Run from the iOS repository root after `npm ci`:
 npm run test:session
 npm run test:security
 npm run test:i18n
+npm run test:media-cache
 npm run build
 npx cap sync ios
 ```
 
-Shared regressions track PaperPhoneLite 3.1.5 (upstream `2823996`).
+Shared regressions track PaperPhoneLite 3.1.7 (upstream `cb0fe15`).
 
 - `sessionGate.test.cjs`: slow local crypto restoration renders a loading page without navigation; checks ready, signed-out, and account-switch states. Prevents the iOS history replacement limit that previously caused a blank screen after login.
 - `authenticatedMessaging.test.cjs`: signed messages, tampering, mutual identity verification, replay protection, identity replacement and trust invalidation.
 - `signedGroups.test.cjs`: signed key distribution using server-published member keys, operation without private identity verification, membership changes, key rotation, offline history across epochs and account isolation.
 - `sync.test.cjs`: complete pagination, deduplication, cache-before-cursor persistence, failures and account changes.
-- `securityI18n.test.cjs`: 92 security keys across eight languages, placeholders, duplicate keys and locale changes.
+- `mediaCache.test.cjs`: persistent cache, deduplication, reconnect refresh, offline reads and account isolation.
+- `securityI18n.test.cjs`: security, inactivity and recovery keys across eight languages, placeholders, duplicate keys and locale changes.
 
-The cryptographic suites use real sodium, X25519, PBKDF2 and AES-GCM with in-memory adapters for network and secret storage. They do not exercise native Keychain, Tor, WebView lifecycle or live server interoperability; those require device testing against a compatible 3.1.5 server.
+The cryptographic suites use real sodium, X25519, PBKDF2 and AES-GCM with in-memory adapters for network and secret storage. They do not exercise native Keychain, Tor, WebView lifecycle or live server interoperability; those require device testing against a compatible 3.1.7 server.
+
+## 3.1.7 (60) integration checks
+
+- On a disposable 3.1.7 server account, save and reopen each inactivity period. Verify successful sign-in renews the deadline and server cleanup removes an expired account.
+- Reset a 2FA-enabled account from the login screen using an authenticator code. Check the new password, old session revocation and code replay rejection.
+- Verify avatars and attachments after reopening the app offline, then reconnect and clear the cache in Profile. Repeat with a second account on the same device.
+- Verify the Profile footer shows 3.1.7 and that only Lite navigation is available.
 
 ## 3.1.5 (59) integration checks
 
