@@ -1,13 +1,14 @@
 # PaperPhoneLite iOS 客户端
 
-PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.1.7。
+PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.1.8。
 
 [English](README_EN.md) · [更新日志](changelog.md) · [AGPL-3.0 许可证](LICENSE)
 
-当前 iOS 版本：`3.1.7 (60)`；Bundle ID：`com.fm619tech.paperphonelite`。
+当前 iOS 版本：`3.1.8 (61)`；Bundle ID：`com.fm619tech.paperphonelite`。
 
-## 3.1.7 更新摘要
+## 3.1.8 更新摘要
 
+- 同步身份验证、群消息状态、聊天表情和贴纸、二维码扫描及语言选择的公共图标。
 - 在「个人信息 → 账号删除」中选择连续未登录 3、6、12、24 或 36 个月后自动删除。默认 12 个月，每次成功登录后服务端重新计时。立即删除需验证账号密码。
 - 已开启双重验证的账号可在登录页通过「忘记密码」使用认证器当前验证码重置密码。重置后旧设备会话失效。
 - 头像与附件按账号缓存，离线时可读取已有缓存，重连后会重新验证。
@@ -64,7 +65,7 @@ PaperPhoneLite 的生产服务运行在 Tor v3 onion service 上。服务器的�
 
 3.1.0 的签名私聊使用 X25519、XSalsa20-Poly1305 与 Ed25519。代码保留 ML-KEM 协议支持，但当前发送路径未启用 ML-KEM，不能据此宣称当前消息具备后量子保护。群组密钥分发和新消息绑定成员身份、群组及密钥时期；历史无签名消息不等同于已验证消息。
 
-请配套升级至 PaperPhoneLite 3.1.7 服务端与客户端。旧版群聊客户端可能无法处理新版群聊流程。群消息上的签名标记表示签名与服务器公布的公钥匹配。客户端上游基线为 `cb0fe15`，好友关系迁移由服务端执行。
+请配套升级至 PaperPhoneLite 3.1.8 服务端与客户端。旧版群聊客户端可能无法处理新版群聊流程。群消息上的签名标记表示签名与服务器公布的公钥匹配。客户端上游基线为 `db9fb80`，好友关系迁移由服务端执行。
 
 ## 技术栈
 
@@ -109,11 +110,11 @@ npm run test:i18n
 npm run build
 npx cap sync ios
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
-  -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
-  -derivedDataPath /tmp/ppl-ios-317-derived CODE_SIGNING_ALLOWED=YES build
+  -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.0' \
+  -derivedDataPath /tmp/ppl-ios-318-derived CODE_SIGNING_ALLOWED=YES build
 ```
 
-测试范围与限制见 [测试说明](tests/README.md) 与 [设备适配验收记录](tests/ios-device-compatibility.md)。本次适配已通过前端构建、安全回归、92 个安全文本键的八语言检查，以及 Xcode 27.1 无签名模拟器构建；Duo 外屏登录页已启动并截图检查。内屏、折叠切换、软件键盘与已登录双栏流程仍待验收。无签名产物不能直接用于发行，真机与服务器联调尚未完成。
+以上命令为 iPhone 18 Pro Max 模拟器构建签名 Debug 产物。登录后流程和真机测试范围见 [测试说明](tests/README.md) 和 [设备适配验收记录](tests/ios-device-compatibility.md)。
 
 Capacitor 插件通过 Swift Package Manager 接入，Tor 与 IPtProxy 通过 CocoaPods 接入。必须保留两套依赖并使用 workspace 构建；修改前端后重新构建并执行 `cap sync ios`，以更新原生项目内的资源。
 

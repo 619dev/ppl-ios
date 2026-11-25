@@ -1,6 +1,6 @@
 # CapApp-SPM
 
-PaperPhoneLite iOS 3.1.7 (60) uses this package to connect Capacitor 8 and its native plugins through Swift Package Manager. The minimum deployment target remains iOS 17. The 3.1.7 simulator target is iPhone 18 Pro Max on iOS 27.0 with Xcode 27.2. Scene lifecycle and safe-area/keyboard handling live in the app target, not in this generated package.
+PaperPhoneLite iOS 3.1.8 (61) uses this package to connect Capacitor 8 and its native plugins through Swift Package Manager. The minimum deployment target remains iOS 17. The 3.1.8 simulator target is iPhone 18 Pro Max on iOS 27.0 with Xcode 27.2. Scene lifecycle and safe-area/keyboard handling live in the app target, not in this generated package.
 
 `Package.swift` and the package wiring are managed by the Capacitor CLI. Change plugin dependencies in the root `package.json`, install them, then run these commands from the repository root:
 

@@ -1,13 +1,14 @@
 # PaperPhoneLite for iOS
 
-The iOS client for PaperPhoneLite. It is built with React, TypeScript, Vite, and Capacitor. The shared frontend tracks the `client/` directory of [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite), with platform adaptations informed by the matching Android client. The current release is PaperPhoneLite iOS 3.1.7.
+The iOS client for PaperPhoneLite. It is built with React, TypeScript, Vite, and Capacitor. The shared frontend tracks the `client/` directory of [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite), with platform adaptations informed by the matching Android client. The current release is PaperPhoneLite iOS 3.1.8.
 
 [中文](README.md) · [Changelog](changelog.md) · [AGPL-3.0 License](LICENSE)
 
-Current iOS release: `3.1.7 (60)`; bundle ID: `com.fm619tech.paperphonelite`.
+Current iOS release: `3.1.8 (61)`; bundle ID: `com.fm619tech.paperphonelite`.
 
-## 3.1.7 release highlights
+## 3.1.8 release highlights
 
+- Updated the shared icons for identity verification, group message status, chat emoji and stickers, QR scanning, and language selection.
 - Profile → Account Deletion offers inactivity periods of 3, 6, 12, 24 or 36 months. The default is 12 months, and successful sign-in restarts the server countdown. Immediate deletion requires the account password.
 - Forgot Password uses a current authenticator code for accounts with 2FA enabled. After reset, existing device sessions are revoked.
 - Avatars and attachments use an account-scoped media cache. Cached files can be used offline and revalidate after reconnect.
@@ -64,7 +65,7 @@ Both participants enable and unlock the same text-appearance password agreed off
 
 Signed private messages in 3.1.0 use X25519, XSalsa20-Poly1305, and Ed25519. The code retains ML-KEM protocol support, but the current sending path does not enable ML-KEM and does not establish post-quantum protection for current messages. Group key distributions and new messages bind member identities, the group, and the key epoch. Unsigned historical messages are not verified messages.
 
-Upgrade the server and clients together to PaperPhoneLite 3.1.7. Older clients may be incompatible with the updated group flow. The group signature badge indicates a signature valid against the key published by the server. The upstream client baseline is `cb0fe15`, and friendship migration runs on the server.
+Upgrade the server and clients together to PaperPhoneLite 3.1.8. Older clients may be incompatible with the updated group flow. The group signature badge indicates a signature valid against the key published by the server. The upstream client baseline is `db9fb80`, and friendship migration runs on the server.
 
 ## Technology
 
@@ -109,11 +110,11 @@ npm run test:i18n
 npm run build
 npx cap sync ios
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
-  -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
-  -derivedDataPath /tmp/ppl-ios-317-derived CODE_SIGNING_ALLOWED=YES build
+  -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.0' \
+  -derivedDataPath /tmp/ppl-ios-318-derived CODE_SIGNING_ALLOWED=YES build
 ```
 
-See [test coverage and limitations](tests/README.md) and [device adaptation checks](tests/ios-device-compatibility.md). The adaptation passed the frontend build, security regressions, 92 security text keys across eight languages, and an unsigned Xcode 27.1 simulator build. The Duo outer-display login launched and was inspected in a screenshot. Inner displays, folding, software-keyboard interactions, and signed-in split views still require acceptance testing. Unsigned output is not a distribution build; physical-device and live-server interoperability remain untested.
+The command above builds a signed Debug app for the iPhone 18 Pro Max simulator. See the [test coverage](tests/README.md) and [device checklist](tests/ios-device-compatibility.md) for signed-in flows and physical-device checks.
 
 Capacitor plugins use Swift Package Manager; Tor and IPtProxy use CocoaPods. Keep both dependency systems and build the workspace. After frontend changes, rebuild and run `cap sync ios` to update bundled native resources.
 

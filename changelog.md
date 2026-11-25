@@ -4,6 +4,13 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 3.1.8 (iOS build 61) — 2026-11-26
+
+- 同步公共前端 `db9fb80`，更新身份和消息状态、表情和贴纸、二维码扫描及语言选择的图标。
+- 区分群聊待密钥和验证失败状态，兼容旧版缓存。
+- Synced shared frontend icons from `db9fb80` and distinguished missing group keys from verification failures while preserving compatibility with cached messages.
+- App、分享扩展、个人信息页底部和软件包版本统一为 3.1.8。
+
 ## 3.1.7 (iOS build 60) — 2026-11-20
 
 - 同步 PaperPhoneLite 公共前端 `cb0fe15`，加入按账号隔离的媒体缓存、未登录自动删除设置及双重验证密码重置。

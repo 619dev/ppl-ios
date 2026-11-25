@@ -11,7 +11,7 @@ npm run build
 npx cap sync ios
 ```
 
-Shared regressions track PaperPhoneLite 3.1.7 (upstream `cb0fe15`).
+Shared regressions track PaperPhoneLite 3.1.8 (upstream `db9fb80`).
 
 - `sessionGate.test.cjs`: slow local crypto restoration renders a loading page without navigation; checks ready, signed-out, and account-switch states. Prevents the iOS history replacement limit that previously caused a blank screen after login.
 - `authenticatedMessaging.test.cjs`: signed messages, tampering, mutual identity verification, replay protection, identity replacement and trust invalidation.
@@ -21,6 +21,12 @@ Shared regressions track PaperPhoneLite 3.1.7 (upstream `cb0fe15`).
 - `securityI18n.test.cjs`: security, inactivity and recovery keys across eight languages, placeholders, duplicate keys and locale changes.
 
 The cryptographic suites use real sodium, X25519, PBKDF2 and AES-GCM with in-memory adapters for network and secret storage. They do not exercise native Keychain, Tor, WebView lifecycle or live server interoperability; those require device testing against a compatible 3.1.7 server.
+
+## 3.1.8 (61) integration checks
+
+- Confirm the Profile footer reads `PaperPhoneLite v3.1.8` and the language picker renders the shared icon.
+- Verify contact identity and signed group indicators. Exercise the lock for pending keys and warning for failed verification, including messages cached on 3.1.7.
+- Open the chat emoji picker, send an emoji, confirm it appears in Recent, and send a sticker. Check the QR scanner and Tor connection controls.
 
 ## 3.1.7 (60) integration checks
 
