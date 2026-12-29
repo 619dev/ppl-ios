@@ -4,6 +4,13 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 3.2.0 (iOS build 62) — 2026-12-30
+
+- 同步公共前端 `9779241`，群附件上传前加密，支持管理员重置身份后的重新登录和双重验证。
+- 消息隐私改为个人信息页手动解锁，更新表情选择器和离线媒体缓存，页底版本取自软件包。
+- Synced encrypted group attachments and identity recovery after an administrator reset, including two-factor sign-in.
+- Updated the picker and offline cache. Profile now hosts the unlock reminder and displays the package version.
+
 ## 3.1.8 (iOS build 61) — 2026-11-26
 
 - 同步公共前端 `db9fb80`，更新身份和消息状态、表情和贴纸、二维码扫描及语言选择的图标。

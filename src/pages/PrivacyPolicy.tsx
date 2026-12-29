@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
           <h2 className="privacy-hero-title">PaperPhoneLite</h2>
           <p className="privacy-hero-subtitle">{zh ? '隐私声明' : 'Privacy Policy'}</p>
         </div>
-        <div className="privacy-updated">{zh ? '更新日期：2026年11月20日' : 'Updated November 20, 2026'}</div>
+        <div className="privacy-updated">{zh ? '更新日期：2026年12月30日' : 'Updated December 30, 2026'}</div>
 
         <Section icon={<Eye size={20} />} title={zh ? '1. 适用范围与责任主体' : '1. Scope and Data Controller'}>
           <p>{zh
@@ -50,12 +50,15 @@ export default function PrivacyPolicy() {
           <p>{zh
             ? '端到端加密不隐藏账号关系、群成员、时间、消息类型、大小和投递状态等运行所需元数据，也不能保护已被控制的设备、截图、收件人保存或转发的内容。安全号码应由通信双方独立核对。'
             : 'End-to-end encryption does not conceal operational metadata such as account relationships, group membership, time, message type, size, or delivery status, and cannot protect a compromised device, screenshots, or content saved or forwarded by a recipient. Participants should independently verify safety numbers.'}</p>
+          <p>{zh
+            ? '启用管理后台后，运营者可以查看用户名、注册时间、最近在线时间、群名和人数，修复单向好友关系或重置单个账号的身份密钥。重置会撤销该账号所有会话，旧消息可能无法解密。请在选定设备上重新登录，并与好友重新核对安全号码。'
+            : 'When the administration console is enabled, operators can view usernames, registration and last online times, group names and member counts. They can repair one-sided friendships or reset an account’s identity keys. A reset revokes all sessions for that account and may make older messages unreadable. Sign in again on your chosen device and verify safety numbers with contacts.'}</p>
         </Section>
 
         <Section icon={<Server size={20} />} title={zh ? '4. 文件与数据存储' : '4. Files and Data Storage'}>
           <p>{zh
-            ? '上传的图片、视频、语音和文档保存在您选择服务器的持久卷中，由 Rust 服务端传输，单文件上限为 500MB；用户头像和群头像标记为永久文件，普通聊天附件标记为临时文件，实际清理和保留策略由服务端决定。本项目不使用 Cloudflare R2。客户端在 localStorage、IndexedDB 和 Cache Storage 中保存登录状态、设置、联系人、群组、消息及按账号隔离的媒体缓存；iOS 身份私钥保存在 Keychain 中。服务器运营者负责存储位置、备份、访问控制和保留期限。'
-            : 'Uploaded images, video, voice, and documents remain on the selected server’s persistent volume and are transferred by the Rust server, with a 500MB per-file limit. User and group avatars are marked as permanent files, while ordinary chat attachments are marked as temporary; actual cleanup and retention are controlled by the server. The project does not use Cloudflare R2. The client stores login state, settings, contacts, groups, messages, and account-scoped media cache in localStorage, IndexedDB, and Cache Storage; iOS identity private keys are stored in Keychain. The server operator is responsible for storage location, backups, access control, and retention.'}</p>
+            ? '上传的图片、视频、语音和文档保存在您选择服务器的持久卷中，由 Rust 服务端传输，请求上限为 500 MiB。3.2.0 客户端在上传前加密群聊附件，每件最多 64 MiB。私聊附件、头像和旧文件不受这项加密保护。客户端还会在 localStorage 和 IndexedDB 中保存登录状态、设置、联系人、群组及消息，并使用 Cache Storage 或 IndexedDB 按账号缓存媒体。iOS 身份私钥保存在 Keychain 中。服务器运营者负责存储位置、备份、访问控制和保留期限。'
+            : 'Uploaded images, video, voice, and documents remain on the selected server’s persistent volume and are transferred by the Rust server, with a 500 MiB request limit. Version 3.2.0 encrypts group attachments before upload (64 MiB each). Private attachments, avatars and older files do not receive this protection. The client also stores login state, settings, contacts, groups, and messages in localStorage and IndexedDB, and caches media per account in Cache Storage or IndexedDB. iOS stores identity private keys in Keychain. The server operator is responsible for storage location, backups, access control, and retention.'}</p>
         </Section>
 
         <Section icon={<Network size={20} />} title={zh ? '5. Tor 网络' : '5. Tor Network'}>

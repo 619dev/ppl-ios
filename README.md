@@ -1,21 +1,17 @@
 # PaperPhoneLite iOS 客户端
 
-PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.1.8。
+PaperPhoneLite 的 iOS 客户端。项目使用 React、TypeScript、Vite 与 Capacitor 构建，公共前端以上游 [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite) 的 `client/` 目录为基线，并参考同版本 Android 客户端进行平台适配。当前版本为 PaperPhoneLite iOS 3.2.0。
 
 [English](README_EN.md) · [更新日志](changelog.md) · [AGPL-3.0 许可证](LICENSE)
 
-当前 iOS 版本：`3.1.8 (61)`；Bundle ID：`com.fm619tech.paperphonelite`。
+当前 iOS 版本：`3.2.0 (62)`；Bundle ID：`com.fm619tech.paperphonelite`。
 
-## 3.1.8 更新摘要
+## 3.2.0 更新摘要
 
-- 同步身份验证、群消息状态、聊天表情和贴纸、二维码扫描及语言选择的公共图标。
-- 在「个人信息 → 账号删除」中选择连续未登录 3、6、12、24 或 36 个月后自动删除。默认 12 个月，每次成功登录后服务端重新计时。立即删除需验证账号密码。
-- 已开启双重验证的账号可在登录页通过「忘记密码」使用认证器当前验证码重置密码。重置后旧设备会话失效。
-- 头像与附件按账号缓存，离线时可读取已有缓存，重连后会重新验证。
-
-- 更新紧凑、标准和大屏手机的宽度断点。短屏和横屏登录页可滚动，触控发送按钮至少为 44 点，支持系统的减少动态效果、降低透明度和提高对比度设置。
-- 支持从联系人资料页添加和移除好友，并在 WebSocket 重连或收到关系变更事件时刷新好友列表。配套服务端启动时修复历史单向好友关系，并沿用现有自动删除设置。
-- 新群消息强制使用签名 Sender Key 加密，成员变化时轮换密钥。分发与验签依赖服务器公布的成员公钥，群成员无需先完成私聊身份验证。文本外观密码仍可解锁受其保护的历史群消息，并可用于新私聊消息。
+- 群聊图片、视频、语音和文档在上传前加密，每件最多 64 MiB。私聊附件、头像和历史文件不在此范围内。
+- 服务端管理员重置身份密钥后，所有设备会话失效。请在选定设备重新登录并与联系人复核安全号码。旧消息可能无法解密。
+- 在「个人信息 → 消息隐私」中手动解锁文本外观，可按账号关闭提醒。个人信息页底部直接显示软件包版本。
+- 更新表情和贴纸选择器。媒体按账号缓存，重连时复用已有文件，Cache Storage 不可用时改用 IndexedDB。
 
 ## 隐私与网络模型
 
@@ -65,7 +61,7 @@ PaperPhoneLite 的生产服务运行在 Tor v3 onion service 上。服务器的�
 
 3.1.0 的签名私聊使用 X25519、XSalsa20-Poly1305 与 Ed25519。代码保留 ML-KEM 协议支持，但当前发送路径未启用 ML-KEM，不能据此宣称当前消息具备后量子保护。群组密钥分发和新消息绑定成员身份、群组及密钥时期；历史无签名消息不等同于已验证消息。
 
-请配套升级至 PaperPhoneLite 3.1.8 服务端与客户端。旧版群聊客户端可能无法处理新版群聊流程。群消息上的签名标记表示签名与服务器公布的公钥匹配。客户端上游基线为 `db9fb80`，好友关系迁移由服务端执行。
+请配套升级至 PaperPhoneLite 3.2.0 服务端与客户端。旧版群聊客户端可能无法处理新版群聊流程。群消息上的签名标记表示签名与服务器公布的公钥匹配。客户端上游基线为 `9779241`，好友关系迁移由服务端执行。
 
 ## 技术栈
 
@@ -98,20 +94,22 @@ npx cap sync ios
 
 App Store 发行包使用 Bundle ID `com.fm619tech.paperphonelite`；分享扩展使用 `com.fm619tech.paperphonelite.share`。归档和上传需要发行者自己的 Apple Distribution 证书、对应 App Store provisioning profiles，以及 App Store Connect 权限。
 
-附件下载只接受当前已配置服务器同源的 `/api/files/` 地址，并携带当前登录令牌；令牌过期时客户端会先刷新会话再重试。此限制可防止附件按钮把 onion URL 交给系统浏览器，或下载其他来源的非预期内容。
+新群附件仅从当前服务器的临时文件路径读取，校验大小后在本机解密。普通附件下载只接受当前已配置服务器同源的 `/api/files/` 地址，并携带当前登录令牌；令牌过期时客户端会先刷新会话再重试。此限制可防止附件按钮把 onion URL 交给系统浏览器，或下载其他来源的非预期内容。
 
 ## 验证与开发
 
 在仓库根目录运行：
 
 ```bash
+npm run test:session
+npm run test:media-cache
 npm run test:security
 npm run test:i18n
 npm run build
 npx cap sync ios
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
   -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.0' \
-  -derivedDataPath /tmp/ppl-ios-318-derived CODE_SIGNING_ALLOWED=YES build
+  -derivedDataPath /tmp/ppl-ios-320-derived CODE_SIGNING_ALLOWED=YES clean build
 ```
 
 以上命令为 iPhone 18 Pro Max 模拟器构建签名 Debug 产物。登录后流程和真机测试范围见 [测试说明](tests/README.md) 和 [设备适配验收记录](tests/ios-device-compatibility.md)。

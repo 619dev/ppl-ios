@@ -4,7 +4,7 @@ import { useStore } from './store'
 import { useSocket } from './hooks/useSocket'
 import { ensureIdentityKeys, syncIdentityKeysWithServer } from './crypto/identity'
 import { hydrateSenderKeys } from './crypto/groupCrypto'
-import { getPresentationSettings, handlePresentationAppState, hydratePresentationCrypto, isPresentationUnlocked, presentationCiphertextForPlaintext, unlockPresentationCrypto } from './crypto/presentationCrypto'
+import { handlePresentationAppState, hydratePresentationCrypto, isPresentationUnlocked, presentationCiphertextForPlaintext } from './crypto/presentationCrypto'
 import Login from './pages/Login'
 import Chats from './pages/Chats'
 import Chat from './pages/Chat'
@@ -120,15 +120,11 @@ function ProtectedLayout() {
 }
 
 export default function App() {
+  const { t } = useI18n()
   const token = useStore(s => s.token)
   const user = useStore(s => s.user)
   const theme = useStore(s => s.theme)
   const [hydratedAccount, setHydratedAccount] = useState<string | null>(null)
-  const [showPresentationUnlock, setShowPresentationUnlock] = useState(false)
-  const [presentationPassword, setPresentationPassword] = useState('')
-  const [presentationUnlockError, setPresentationUnlockError] = useState('')
-  const [presentationUnlockBusy, setPresentationUnlockBusy] = useState(false)
-  const { t } = useI18n()
 
   // A persisted session bypasses the login page, so native Tor must be
   // started at the app root. Otherwise every HTTP/WS request to the onion
@@ -155,17 +151,6 @@ export default function App() {
     }
   }, [])
 
-  const syncPresentationUnlockPrompt = () => {
-    const shouldPrompt = Boolean(useStore.getState().token && useStore.getState().user?.id)
-      && getPresentationSettings().enabled
-      && !isPresentationUnlocked()
-    setShowPresentationUnlock(shouldPrompt)
-    if (!shouldPrompt) {
-      setPresentationPassword('')
-      setPresentationUnlockError('')
-    }
-  }
-
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     if (getPlatform() === 'ios') {
@@ -184,21 +169,16 @@ export default function App() {
     Promise.all([ensureIdentityKeys(user.id), hydrateSenderKeys(user.id), hydratePresentationCrypto(user.id)])
       .then(() => {
         if (cancelled) return
-        syncPresentationUnlockPrompt()
         setHydratedAccount(user.id)
       })
       .catch(err => {
         console.error('[App] Secure crypto state hydration failed:', err)
         if (!cancelled) {
-          syncPresentationUnlockPrompt()
           setHydratedAccount(user.id)
         }
       })
     return () => { cancelled = true }
-  // Access tokens rotate independently of the signed-in account. Rehydrating
-  // on every refresh clears the in-memory presentation password immediately
-  // after a successful startup unlock, so key this lifecycle to the account.
-  }, [user?.id])
+  }, [!!token, user?.id])
 
   useEffect(() => {
     if (!token || !user?.id || hydratedAccount !== user.id) return
@@ -219,33 +199,10 @@ export default function App() {
     }
   }, [token, user?.id, hydratedAccount])
 
-  const unlockPresentationAtStartup = async (event: React.FormEvent) => {
-    event.preventDefault()
-    if (!presentationPassword || presentationUnlockBusy) return
-    setPresentationUnlockBusy(true)
-    setPresentationUnlockError('')
-    try {
-      if (await unlockPresentationCrypto(presentationPassword)) {
-        setShowPresentationUnlock(false)
-        setPresentationPassword('')
-      } else {
-        setPresentationUnlockError(t('chat.presentation_startup_wrong_password'))
-      }
-    } finally {
-      setPresentationUnlockBusy(false)
-    }
-  }
-
-  const cancelPresentationUnlock = () => {
-    setShowPresentationUnlock(false)
-    setPresentationPassword('')
-    setPresentationUnlockError('')
-  }
 
   useEffect(() => {
     const onVisibility = () => handlePresentationAppState(document.visibilityState === 'visible')
     const onPresentationState = () => {
-      syncPresentationUnlockPrompt()
       if (!isPresentationUnlocked()) {
         const messages = useStore.getState().messages
         const locked = Object.fromEntries(Object.entries(messages).map(([chatId, items]) => [
@@ -311,43 +268,6 @@ export default function App() {
           loadingLabel={t('common.loading')}
         ><ProtectedLayout /></SessionGate>} />
       </Routes>
-      {showPresentationUnlock && (
-        <div className="modal-overlay" role="presentation">
-          <form className="modal" role="dialog" aria-modal="true" aria-labelledby="presentation-startup-title" onSubmit={unlockPresentationAtStartup}>
-            <h2 id="presentation-startup-title" style={{ fontSize: 17, fontWeight: 600, marginBottom: 16 }}>
-              {t('profile.message_privacy')}
-            </h2>
-            <div className="input-group" style={{ marginBottom: 12 }}>
-              <label htmlFor="presentation-startup-password">{t('chat.presentation_startup_password_prompt')}</label>
-              <input
-                className="input"
-                id="presentation-startup-password"
-                type="password"
-                autoComplete="current-password"
-                autoFocus
-                value={presentationPassword}
-                onChange={event => {
-                  setPresentationPassword(event.target.value)
-                  if (presentationUnlockError) setPresentationUnlockError('')
-                }}
-              />
-            </div>
-            {presentationUnlockError && (
-              <div role="alert" style={{ color: 'var(--danger)', fontSize: 13, marginBottom: 12 }}>
-                {presentationUnlockError}
-              </div>
-            )}
-            <div style={{ display: 'flex', gap: 10 }}>
-              <button type="button" className="btn btn-full" onClick={cancelPresentationUnlock} disabled={presentationUnlockBusy}>
-                {t('common.cancel')}
-              </button>
-              <button type="submit" className="btn btn-primary btn-full" disabled={!presentationPassword || presentationUnlockBusy}>
-                {presentationUnlockBusy ? t('common.loading') : t('common.confirm')}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
     </BrowserRouter>
   )
 }

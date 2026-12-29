@@ -11,16 +11,24 @@ npm run build
 npx cap sync ios
 ```
 
-Shared regressions track PaperPhoneLite 3.1.8 (upstream `db9fb80`).
+Shared regressions track PaperPhoneLite 3.2.0 (upstream `9779241`).
 
 - `sessionGate.test.cjs`: slow local crypto restoration renders a loading page without navigation; checks ready, signed-out, and account-switch states. Prevents the iOS history replacement limit that previously caused a blank screen after login.
 - `authenticatedMessaging.test.cjs`: signed messages, tampering, mutual identity verification, replay protection, identity replacement and trust invalidation.
 - `signedGroups.test.cjs`: signed key distribution using server-published member keys, operation without private identity verification, membership changes, key rotation, offline history across epochs and account isolation.
 - `sync.test.cjs`: complete pagination, deduplication, cache-before-cursor persistence, failures and account changes.
-- `mediaCache.test.cjs`: persistent cache, deduplication, reconnect refresh, offline reads and account isolation.
+- `mediaCache.test.cjs`: persistent cache, deduplication, reconnect reuse, offline reads and account isolation.
 - `securityI18n.test.cjs`: security, inactivity and recovery keys across eight languages, placeholders, duplicate keys and locale changes.
 
-The cryptographic suites use real sodium, X25519, PBKDF2 and AES-GCM with in-memory adapters for network and secret storage. They do not exercise native Keychain, Tor, WebView lifecycle or live server interoperability; those require device testing against a compatible 3.1.7 server.
+The cryptographic suites use real sodium, X25519, PBKDF2 and AES-GCM with in-memory adapters for network and secret storage. They do not exercise native Keychain, Tor, WebView lifecycle or live server interoperability; those require device testing against a compatible 3.2.0 server.
+
+## 3.2.0 (62) integration checks
+
+`test:security` includes `groupAttachments.test.cjs` for encrypted uploads, origin and size checks and tamper rejection, plus `identityRepair.test.cjs` for staged key recovery, device matching and account isolation.
+
+- Use disposable accounts on a 3.2.0 server. Reset one identity, verify session revocation and sign in again with two-factor authentication. Check Keychain persistence after relaunch.
+- Exchange encrypted group media and documents, test the 64 MiB limit, save a decrypted copy through the iOS share sheet, and reopen cached media offline.
+- Check the emoji picker, dismissal of the Message Privacy reminder, manual unlock, and the `PaperPhoneLite v3.2.0` footer.
 
 ## 3.1.8 (61) integration checks
 

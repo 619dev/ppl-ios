@@ -1,6 +1,6 @@
-# iOS 屏幕与设备适配 — 3.1.8（61）
+# iOS 屏幕与设备适配 — 3.2.0（62）
 
-3.1.8 验证目标为 iPhone 18 Pro Max（iOS 27.0）。使用 `CODE_SIGNING_ALLOWED=YES` 重新构建。账号和缓存的服务端联调步骤见 [测试说明](README.md)。
+3.2.0 验证目标为 iPhone 18 Pro Max（iOS 27.0）。使用 `CODE_SIGNING_ALLOWED=YES` 重新构建。账号和缓存的服务端联调步骤见 [测试说明](README.md)。
 
 ## 3.1.5 布局验收
 
